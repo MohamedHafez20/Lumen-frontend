@@ -3,7 +3,7 @@ import { useNavigate, Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { LogIn } from "lucide-react";
 import { motion } from "framer-motion";
-import Logo from "../components/Logo"
+import Logo from "../components/Logo";
 export default function Login() {
   const { user, login } = useAuth();
   const navigate = useNavigate();
@@ -12,6 +12,7 @@ export default function Login() {
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
   if (user) return <Navigate to="/dashboard" replace />;
 
@@ -62,86 +63,148 @@ export default function Login() {
         zIndex: 0,
       }}
     >
-      <Logo/>
-      <div style={{ width: "100%", maxWidth: 400 }}>
-        {/* Brand */}
-        <div style={{ textAlign: "center", marginBottom: 36 }}>
+      <Logo />
+
+      {/* كل الـ content في div واحد centered */}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+          width: "100%",
+          maxWidth: 400,
+        }}
+      >
+        <h3
+          style={{
+            fontSize: isMobile ? "14px" : "20px",
+            fontWeight: 100,
+            color: "#FFCC00",
+            letterSpacing: "-1px",
+            marginBottom: 0,
+            lineHeight: 1.1,
+          }}
+        >
+          Now Live
+        </h3>
+        <h3
+          style={{
+            fontSize: isMobile ? "24px" : "40px",
+            fontWeight: 200,
+            color: "#ffffff",
+            letterSpacing: "-1px",
+            marginBottom: -10,
+            lineHeight: 1.1,
+          }}
+        >
+          Introducing
+        </h3>
+        <h1
+          style={{
+            fontSize: isMobile ? "72px" : "clamp(72px, 8vw, 100px)",
+            fontWeight: 900,
+            color: "#ffffff",
+            letterSpacing: "-1px",
+            marginBottom: 16,
+            lineHeight: 1.1,
+          }}
+        >
+          Lumen
+        </h1>
+
+        {apiError && (
+          <div
+            className="alert alert-error"
+            style={{ marginBottom: 18, width: "100%" }}
+          >
+            <span>{apiError}</span>
+          </div>
+        )}
+
+        <form
+          onSubmit={handleSubmit}
+          className="form_front"
+          style={{ width: "100%" }}
+        >
           <div
             style={{
-              width: 52,
-              height: 52,
-              background: "var(--text)",
+              fontSize: isMobile ? "24px" : "26px",
+              fontWeight: 300,
+              color: "#000000",
+              letterSpacing: "-1px",
+              marginBottom: 10,
+              lineHeight: 1.1,
+              alignSelf: "flex-start",
+            }}
+          >
+            Sign in to your workspace
+          </div>
+
+          <div style={{ width: "100%" }}>
+            <input
+              className={`input ${errors.email ? "error" : ""}`}
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email address"
+              autoFocus
+            />
+            {errors.email && <p className="field-error">{errors.email}</p>}
+          </div>
+
+          <div style={{ width: "100%" }}>
+            <input
+              className={`input ${errors.password ? "error" : ""}`}
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Password"
+            />
+            {errors.password && (
+              <p className="field-error">{errors.password}</p>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="glow-btn"
+            style={{
+              width: "100%",
+              padding: "14px 24px",
+              border: "none",
+              fontSize: "1rem",
+              cursor: "pointer",
+              position: "relative",
+              background: "linear-gradient(90deg, #0b64ff, #D4C9BE, #FFCC00)",
+              borderRadius: "12px",
               color: "#fff",
-              borderRadius: 12,
+              transition: "all 0.3s ease",
+              boxShadow:
+                "inset 0px 0px 5px #ffffffa9, inset 0px 35px 30px #131548, 0px 5px 10px #575454cc",
+              textShadow: "1px 1px 1px #000",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 26,
-              fontWeight: 900,
-              margin: "0 auto 14px",
+              gap: "8px",
+              fontWeight: 400,
+              marginTop: 8,
             }}
           >
-            L
-          </div>
-          <h1 style={{ fontSize: 24, fontWeight: 800 }}>lumen</h1>
-          <p style={{ fontSize: 13, color: "var(--text3)", marginTop: 4 }}>
-            Turn Chaos into a Brief
-          </p>
-        </div>
-
-        {/* <div className="card" style={{ boxShadow: "var(--shadow-md)" }}> */}
-          {/* <h2 style={{ fontSize: 17, fontWeight: 700, marginBottom: 22 }}>
-            Sign in to your workspace
-          </h2> */}
-
-          {apiError && (
-            <div className="alert alert-error" style={{ marginBottom: 18 }}>
-              <span>{apiError}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="form_front">
-            <div className="form_details">Sign in to your workspace</div>
-
-            <div style={{ width: "100%" }}>
-              <input
-                className={`input ${errors.email ? "error" : ""}`}
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email address"
-                autoFocus
-              />
-              {errors.email && <p className="field-error">{errors.email}</p>}
-            </div>
-
-            <div style={{ width: "100%" }}>
-              <input
-                className={`input ${errors.password ? "error" : ""}`}
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password"
-              />
-              {errors.password && (
-                <p className="field-error">{errors.password}</p>
-              )}
-            </div>
-
-            <button type="submit" className="btn" disabled={loading}>
-              {loading ? (
-                <>
-                  <span className="spinner" /> Signing in...
-                </>
-              ) : (
-                <>
-                  <LogIn size={16} /> Sign in
-                </>
-              )}
-            </button>
-          </form>
-        </div>
-      {/* </div> */}
+            {loading ? (
+              <>
+                <span className="spinner" /> Signing in...
+              </>
+            ) : (
+              <>
+                <LogIn size={16} /> Sign in
+              </>
+            )}
+          </button>
+        </form>
+      </div>
     </motion.div>
   );
 }
