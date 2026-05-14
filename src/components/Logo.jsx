@@ -8,7 +8,7 @@ export default function Logo({ height = 70, mobileHeight = 48 }) {
 
   function handleClick() {
     if (!user) return;
-    navigate("/dashboard");
+    navigate("/admin");
   }
 
   return (

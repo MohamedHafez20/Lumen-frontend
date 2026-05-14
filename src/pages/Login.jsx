@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useNavigate, Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { LogIn } from "lucide-react";
 import { motion } from "framer-motion";
 import Logo from "../components/Logo";
+import GlowButton from "../components/GlowButton";
+import { Eye, EyeOff, LogIn } from "lucide-react";
+
 export default function Login() {
   const { user, login } = useAuth();
   const navigate = useNavigate();
@@ -12,7 +14,8 @@ export default function Login() {
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [isMobile] = useState(window.innerWidth <= 768);
+  const [showPassword, setShowPassword] = useState(false);
 
   if (user) return <Navigate to="/dashboard" replace />;
 
@@ -65,7 +68,6 @@ export default function Login() {
     >
       <Logo />
 
-      {/* كل الـ content في div واحد centered */}
       <div
         style={{
           display: "flex",
@@ -123,20 +125,16 @@ export default function Login() {
           </div>
         )}
 
-        <form
-          onSubmit={handleSubmit}
-          className="form_front"
-          style={{ width: "100%" }}
-        >
+        <form className="form_front" style={{ width: "100%" }}>
           <div
             style={{
-              fontSize: isMobile ? "24px" : "26px",
+              fontSize: isMobile ? "20px" : "22px",
               fontWeight: 300,
-              color: "#000000",
+              color: "#ffffff",
               letterSpacing: "-1px",
               marginBottom: 10,
               lineHeight: 1.1,
-              alignSelf: "flex-start",
+              textAlign: "center",
             }}
           >
             Sign in to your workspace
@@ -155,44 +153,44 @@ export default function Login() {
           </div>
 
           <div style={{ width: "100%" }}>
-            <input
-              className={`input ${errors.password ? "error" : ""}`}
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Password"
-            />
+            <div style={{ position: "relative" }}>
+              <input
+                className={`input ${errors.password ? "error" : ""}`}
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Password"
+                style={{
+                  paddingRight: 40,
+                  width: "100%",
+                  boxSizing: "border-box",
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((p) => !p)}
+                style={{
+                  position: "absolute",
+                  right: 12,
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  color: "rgba(255,255,255,0.5)",
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </div>
             {errors.password && (
               <p className="field-error">{errors.password}</p>
             )}
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="glow-btn"
-            style={{
-              width: "100%",
-              padding: "14px 24px",
-              border: "none",
-              fontSize: "1rem",
-              cursor: "pointer",
-              position: "relative",
-              background: "linear-gradient(90deg, #0b64ff, #D4C9BE, #FFCC00)",
-              borderRadius: "12px",
-              color: "#fff",
-              transition: "all 0.3s ease",
-              boxShadow:
-                "inset 0px 0px 5px #ffffffa9, inset 0px 35px 30px #131548, 0px 5px 10px #575454cc",
-              textShadow: "1px 1px 1px #000",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "8px",
-              fontWeight: 400,
-              marginTop: 8,
-            }}
-          >
+          <GlowButton type="button" disabled={loading} onClick={handleSubmit}>
             {loading ? (
               <>
                 <span className="spinner" /> Signing in...
@@ -202,7 +200,7 @@ export default function Login() {
                 <LogIn size={16} /> Sign in
               </>
             )}
-          </button>
+          </GlowButton>
         </form>
       </div>
     </motion.div>

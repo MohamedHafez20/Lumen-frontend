@@ -102,6 +102,7 @@ export default function Intro() {
           opacity: showContent ? 1 : 0,
           filter: showContent ? "blur(0px)" : "blur(6px)",
           transition: "opacity 1000ms ease, filter 500ms ease",
+          overflow: "hidden",
         }}
       >
         <Logo />
@@ -147,7 +148,7 @@ export default function Intro() {
             color: "rgba(255,255,255,0.75)",
             marginBottom: isMobile ? 48 : 100,
             fontWeight: 100,
-            maxWidth: isMobile ? 300 : 480,
+            maxWidth: isMobile ? 300 : 490,
             lineHeight: 1.6,
           }}
         >
